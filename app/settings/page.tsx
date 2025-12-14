@@ -1,8 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { ToggleLeft, ToggleRight, Save } from "lucide-react";
 
 export default function SettingsPage() {
+    const [autoRemediation, setAutoRemediation] = useState(true);
+    const [destructiveActions, setDestructiveActions] = useState(false);
+
     return (
         <div className="p-8 space-y-8">
             <div>
@@ -19,14 +23,26 @@ export default function SettingsPage() {
                                 <h4 className="text-white font-medium">Enable Auto-Remediation</h4>
                                 <p className="text-sm text-slate-400">Allow AI to execute read-only fixes (Restart, Clear Cache).</p>
                             </div>
-                            <ToggleRight className="w-10 h-10 text-emerald-500 cursor-pointer" />
+                            <button onClick={() => setAutoRemediation(!autoRemediation)}>
+                                {autoRemediation ? (
+                                    <ToggleRight className="w-10 h-10 text-emerald-500 transition-colors" />
+                                ) : (
+                                    <ToggleLeft className="w-10 h-10 text-slate-600 transition-colors" />
+                                )}
+                            </button>
                         </div>
                         <div className="flex items-center justify-between">
                             <div>
                                 <h4 className="text-white font-medium">Destructive Actions</h4>
                                 <p className="text-sm text-slate-400">Allow AI to terminate instances or drop databases.</p>
                             </div>
-                            <ToggleLeft className="w-10 h-10 text-slate-600 cursor-pointer" />
+                            <button onClick={() => setDestructiveActions(!destructiveActions)}>
+                                {destructiveActions ? (
+                                    <ToggleRight className="w-10 h-10 text-emerald-500 transition-colors" />
+                                ) : (
+                                    <ToggleLeft className="w-10 h-10 text-slate-600 transition-colors" />
+                                )}
+                            </button>
                         </div>
                     </div>
                 </div>
