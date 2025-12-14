@@ -1,3 +1,5 @@
+"use client";
+
 import { Activity, Shield, Cpu, Zap } from "lucide-react";
 import { MetricsCard } from "@/components/dashboard/metrics-card";
 import { ThreatMonitor } from "@/components/dashboard/threat-monitor";
