@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ CloudSentinel AI
 
-## Getting Started
+<div align="center">
 
-First, run the development server:
+![CloudSentinel Banner](https://via.placeholder.com/1200x400.png?text=CloudSentinel+AI+Dashboard) 
+<!-- Replace with actual screenshot later -->
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Autonomous Cloud Infrastructure Healing & Security Platform**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-active-success.svg)]()
+[![AI Powered](https://img.shields.io/badge/AI-Powered-purple.svg)]()
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com/)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+</div>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🚀 Mission
+**CloudSentinel AI** is a next-generation observability platform that doesn't just *watch* your cloud—it **protects** and **heals** it. Using advanced AI agents, CloudSentinel detects anomalies, predicts failures, and autonomously executes remediation strategies before your users even notice a glitch.
 
-To learn more about Next.js, take a look at the following resources:
+> "SREs sleep while CloudSentinel fixes production."
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Key Features
+- **🧠 Autonomous AI Agent**: Analyzes logs and metrics to interpret "why" a crash happened.
+- **⚡ Real-Time Self-Healing**: Detects critical failures and executes fixes (e.g., Rollback, Restart) in seconds.
+- **🌐 Live Observability**: animated, real-time visualization of CPU, Memory, and Network topology.
+- **🛡️ Threat Detection**: Proactively blocks malicious IPs and DDOS attempts.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Tech Stack
+- **Framework**: [Next.js](https://nextjs.org/) (React, TypeScript)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [Framer Motion](https://www.framer.com/motion/) (Animations)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Charts**: [Recharts](https://recharts.org/)
 
-## Deploy on Vercel
+## ⚡ Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prerequisites
+- Node.js 18+
+- npm or pnpm
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/jitesh1995/CloudSentinel-AI.git
+   cd CloudSentinel-AI
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) to view the Mission Control Dashboard.
+
+## 🤝 Contributing
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+## 📄 License
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+  <sub>Built with ❤️ by <a href="https://github.com/jitesh1995">jitesh1995</a></sub>
+</div>
