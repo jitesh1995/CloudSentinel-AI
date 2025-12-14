@@ -2,6 +2,7 @@ import { Activity, Shield, Cpu, Zap } from "lucide-react";
 import { MetricsCard } from "@/components/dashboard/metrics-card";
 import { ThreatMonitor } from "@/components/dashboard/threat-monitor";
 import { RemediationList } from "@/components/dashboard/remediation-list";
+import { AIConsole } from "@/components/ai-console";
 
 export default function Home() {
   return (
@@ -55,6 +56,11 @@ export default function Home() {
         <div className="col-span-3 h-full">
           <RemediationsListWrapper />
         </div>
+      </div>
+
+      <div className="grid gap-4">
+        <h2 className="text-xl font-bold text-white">Live AI Agent Activity</h2>
+        <AIConsole />
       </div>
     </div>
   );
