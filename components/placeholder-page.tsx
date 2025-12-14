@@ -7,9 +7,6 @@ export default function PlaceholderPage({ title }: { title: string }) {
                 <p className="text-slate-400">
                     This module is currently initializing. The autonomous agent is gathering required data.
                 </p>
-                <button className="mt-8 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-sm transition-colors">
-                    Return to Dashboard
-                </button>
             </div>
         </div>
     );
