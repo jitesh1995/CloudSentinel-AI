@@ -23,7 +23,7 @@ export const AIConsole = () => {
 
     useEffect(() => {
         let delay = 0;
-        logs.forEach((log, index) => {
+        logs.forEach((log) => {
             delay += Math.random() * 800 + 500; // Random delay
             setTimeout(() => {
                 setVisibleLogs((prev) => [...prev, log]);

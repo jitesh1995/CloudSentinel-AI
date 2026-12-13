@@ -7,11 +7,12 @@
 
 **Autonomous Cloud Infrastructure Healing & Security Platform**
 
+[![CI](https://github.com/jitesh1995/CloudSentinel-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/jitesh1995/CloudSentinel-AI/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active-success.svg)]()
 [![AI Powered](https://img.shields.io/badge/AI-Powered-purple.svg)]()
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com/)
 
 </div>
 
@@ -37,7 +38,7 @@
 ## ⚡ Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.9+ (required by Next.js 16)
 - npm or pnpm
 
 ### Installation
@@ -59,6 +60,17 @@
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) to view the Mission Control Dashboard.
+
+### Checks
+
+The same checks run in CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) on every push and pull request:
+
+```bash
+npm run lint        # ESLint (next/core-web-vitals + TypeScript rules)
+npx tsc --noEmit    # type-check
+npm run build       # production build
+npm audit --audit-level=high
+```
 
 ## 🤝 Contributing
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.

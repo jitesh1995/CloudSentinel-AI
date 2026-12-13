@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useHasMounted } from "@/lib/hooks/use-has-mounted";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 
 const data = [
@@ -16,11 +16,7 @@ const data = [
 ];
 
 export const ThreatMonitor = () => {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useHasMounted();
 
     if (!mounted) return null;
 

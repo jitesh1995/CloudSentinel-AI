@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, Lock, Users, Key } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function SecurityPage() {

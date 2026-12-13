@@ -1,10 +1,10 @@
 "use client";
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { Cpu, Server, Wifi } from "lucide-react";
+import { Cpu, Server, Wifi, type LucideIcon } from "lucide-react";
 
 // Mock Data Generators
-const generateData = (offset: number) =>
+const generateData = () =>
     Array.from({ length: 20 }, (_, i) => ({
         time: `${i}:00`,
         cpu: 30 + Math.random() * 20 + (i === 15 ? 40 : 0), // Spike at 15
@@ -12,9 +12,16 @@ const generateData = (offset: number) =>
         network: 20 + Math.random() * 50,
     }));
 
-const data = generateData(0);
+const data = generateData();
 
-const MetricCard = ({ title, value, icon: Icon, color }: any) => (
+type MetricCardProps = {
+    title: string;
+    value: string;
+    icon: LucideIcon;
+    color: string;
+};
+
+const MetricCard = ({ title, value, icon: Icon, color }: MetricCardProps) => (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between">
         <div className="flex justify-between items-start">
             <div>
