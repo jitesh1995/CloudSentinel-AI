@@ -68,6 +68,7 @@ The same checks run in CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml
 ```bash
 npm run lint        # ESLint (next/core-web-vitals + TypeScript rules)
 npx tsc --noEmit    # type-check
+npm test            # unit tests (Vitest + Testing Library, needs Node 20.19+)
 npm run build       # production build
 npm audit --audit-level=high
 ```

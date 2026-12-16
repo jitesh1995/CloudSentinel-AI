@@ -2,6 +2,53 @@
 
 Short "explain it" notes for each change to this repo: what was built, why, and how to talk about it.
 
+## 2026-12-15 — Agent console: timer cleanup, fixed timestamps, first unit tests
+
+### What was built
+- **Fixed duplicated lines.** In `npm run dev` the "Live AI Agent Activity" console printed every line twice
+  (22 rows instead of 11).
+- **Fixed moving timestamps.** Every row showed the current time, so all earlier timestamps changed whenever a new
+  line arrived.
+- **First unit tests** (`tests/ai-console.test.tsx`, Vitest + Testing Library), run in CI. Three of the four fail on
+  the old code, which shows they catch these bugs.
+
+### How it works
+1. On mount, the effect schedules one `setTimeout` per log line and keeps the timer ids in an array.
+2. The effect returns a cleanup function that clears those timers. React runs it on unmount.
+3. In development, Strict Mode mounts, unmounts and mounts each component again to expose missing cleanup. Before the
+   fix both mounts' timers kept running, so each line was added twice. Now the first set is cancelled.
+4. The timestamp is created inside the timer callback and stored with the line. Rendering only displays it.
+
+### Key lines to look at
+- `components/ai-console.tsx`: `return () => timers.forEach(clearTimeout)` and the `VisibleLog` type.
+- `tests/ai-console.test.tsx`: fake timers plus a pinned `Math.random()` make the random delays exact, so the tests
+  finish in milliseconds and never flake.
+
+### Design choice and alternatives
+- **Cleanup, not a "has already run" ref.** A ref would hide the duplicates in development but leave the timers
+  running after the user navigates away. Cleanup fixes the cause.
+- **Vitest instead of Jest.** It handles TypeScript and JSX without extra Babel setup. Version 4 is used because
+  version 5 requires Node 22, while this project supports Node 20.
+- **jsdom instead of a real browser.** This logic is timers and state, so a simulated DOM is enough and much faster.
+  Layout or navigation checks would need Playwright.
+
+### How to run and verify locally
+```bash
+npm ci
+npm test
+npm run dev   # the console shows 11 lines, each with its own fixed time
+```
+If npm 10 crashes with `Cannot read properties of null (reading 'edgesOut')` while *adding* packages, use
+`npx npm@11 install ...`. `npm ci` works on both versions.
+
+### Interview questions
+1. **Why did the bug only show in development?** Strict Mode's extra mount happens only there. The missing cleanup was
+   still a production bug: leaving the page left its timers running.
+2. **Why is `new Date()` in render a problem?** Render should be pure: the same state should give the same output.
+   Reading the clock makes the output depend on when React happens to re-render.
+3. **How do you test code that uses timers and randomness?** Replace both with controlled versions: fake timers to move
+   the clock, and a fixed random value. Then assert on what the user sees.
+
 ## 2026-12-15 — Next.js 16.5.2 security release: patching and triage
 
 ### What was built
