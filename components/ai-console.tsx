@@ -17,18 +17,27 @@ const logs = [
     { text: "Resuming standard watch mode.", type: "info" },
 ];
 
+// `time` is recorded once, when the line appears. Formatting the clock during render instead
+// would rewrite every earlier line's timestamp each time a new one arrived.
+type VisibleLog = (typeof logs)[number] & { time: string };
+
 export const AIConsole = () => {
-    const [visibleLogs, setVisibleLogs] = useState<typeof logs>([]);
+    const [visibleLogs, setVisibleLogs] = useState<VisibleLog[]>([]);
     const scrollRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         let delay = 0;
-        logs.forEach((log) => {
+        const timers = logs.map((log) => {
             delay += Math.random() * 800 + 500; // Random delay
-            setTimeout(() => {
-                setVisibleLogs((prev) => [...prev, log]);
+            return setTimeout(() => {
+                const time = new Date().toLocaleTimeString();
+                setVisibleLogs((prev) => [...prev, { ...log, time }]);
             }, delay);
         });
+
+        // Cancel lines still pending on unmount. Without this, React Strict Mode's extra
+        // mount in development left two sets of timers running and printed every line twice.
+        return () => timers.forEach(clearTimeout);
     }, []);
 
     useEffect(() => {
@@ -57,7 +66,7 @@ export const AIConsole = () => {
                 {visibleLogs.map((log, i) => (
                     <div key={i} className="animate-in fade-in slide-in-from-left-2 duration-300">
                         <span className="text-slate-600 mr-3">
-                            [{new Date().toLocaleTimeString()}]
+                            [{log.time}]
                         </span>
                         <span
                             className={
